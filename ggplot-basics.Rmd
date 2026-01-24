@@ -70,6 +70,26 @@ e + geom_point() +
     geom_smooth(method = "loess") +
     scale_x_log10()
 
+#3.15
+f <- ggplot(data = gapminder,
+           mapping = aes(x = gdpPercap,
+                         y = lifeExp,
+                         color = continent,
+                         fill = continent))
+f + geom_point() + geom_smooth(method = "loess") +
+  scale_x_log10()
+
+#3.16
+
+g <- ggplot(data = gapminder, mapping = aes(x = gdpPercap, y = lifeExp))
+g + geom_point(mapping = aes(color = continent)) +
+geom_smooth(method = "loess")+
+  scale_x_log10()
+
+# original plot
+h <- ggplot(data = gapminder, mapping = aes(x = gdpPercap, y = lifeExp))
+
+
 
 ```
 
