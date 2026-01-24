@@ -27,6 +27,11 @@ p + geom_point() + geom_smooth()
 a <- ggplot(data = gapminder, mapping = aes( x = gdpPercap, y=lifeExp) )
 a + geom_point() + geom_smooth(method = "lm")
 
+#3.8 
+
+b <- ggplot(data = gapminder, mapping = aes(x = gdpPercap, y = lifeExp))
+
+b + geom_point()+ geom_smooth(method = "lm") + scale_x_log10()
 ```
 
 ### Figure 3.16
