@@ -1,7 +1,7 @@
 ---
 title: "Overview of basic features of ggplot"
-author: "Caleb Trujillo"
-date: "`r Sys.Date()`"
+author: "Raghuveer Ramamurthy"
+date: "1/23/2026"
 output: html_document
 ---
 
@@ -16,10 +16,42 @@ Here you will make your figure. You can write a commit for each figure or error 
 
 ```{r 3.13 plot}
 
+# 3.6
 p <- ggplot(data = gapminder,
             mapping = aes(x = gdpPercap,
-                          y = lifeExp))
-p + geom_point() 
+                          y=lifeExp))
+p + geom_point() + geom_smooth() 
+
+#3.7
+
+a <- ggplot(data = gapminder, mapping = aes( x = gdpPercap, y=lifeExp) )
+a + geom_point() + geom_smooth(method = "lm")
+
+#3.8 
+
+b <- ggplot(data = gapminder, mapping = aes(x = gdpPercap, y = lifeExp))
+
+b + geom_point()+ geom_smooth(method = "lm") + scale_x_log10()
+
+#3.9
+
+
+c <- ggplot(data = gapminder, mapping = aes(x = gdpPercap, y=lifeExp))
+c + geom_point() +
+    geom_smooth(method = "gam") +
+    scale_x_log10(labels = scales::dollar)
+
+#3.13
+
+d <- ggplot(data = gapminder, mapping = aes (x = gdpPercap, y = lifeExp))
+d + geom_point(alpha = 0.3)+
+  geom_smooth(method = "lm") + 
+  scale_x_log10(labels = scales ::dollar) +
+  labs( x = "GDP Per Capita", y = "Life Expectancy in Years",
+        title = "Economic Growth and Life Expectancy",
+        subtitle = "Data points are country-years",
+        caption = "Source: Gapminder."
+        )
 
 ```
 
@@ -28,12 +60,37 @@ p + geom_point()
 Here you will make your next figure.
 
 ```{r 3.16 plot}
-p <- ggplot(data = gapminder,
+
+#3.14
+e <- ggplot(data = gapminder,
             mapping = aes(x = gdpPercap,
                           y = lifeExp,
-                          color = continent,
-                          fill = lifeExp))
-p + geom_smooth()
+                          color = continent))
+e + geom_point() +
+    geom_smooth(method = "loess") +
+    scale_x_log10()
+
+#3.15
+f <- ggplot(data = gapminder,
+           mapping = aes(x = gdpPercap,
+                         y = lifeExp,
+                         color = continent,
+                         fill = continent))
+f + geom_point() + geom_smooth(method = "loess") +
+  scale_x_log10()
+
+#3.16
+
+g <- ggplot(data = gapminder, mapping = aes(x = gdpPercap, y = lifeExp))
+g + geom_point(mapping = aes(color = continent)) +
+geom_smooth(method = "loess")+
+  scale_x_log10()
+
+# original plot
+h <- ggplot(data = gapminder, mapping = aes(x = gdpPercap, y = lifeExp))
+
+
+
 ```
 
 
